@@ -1,0 +1,6 @@
+cohort,condition,runs,alarms,alarm_rate
+Common direct and benign runs,Direct path,40,6,0.15
+Common direct and benign runs,Benign relay,40,35,0.875
+Common runs across all three conditions,Direct path,10,2,0.2
+Common runs across all three conditions,Benign relay,10,8,0.8
+Common runs across all three conditions,Packet-dropping relay,10,8,0.8

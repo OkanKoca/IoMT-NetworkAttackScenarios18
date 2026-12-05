@@ -15,6 +15,8 @@ Folders are named by real working day + date (`dayN-ddmmyyyy-topic`) as a chrono
 | `day5-10072026-detector/` | ML detector — Jupyter notebooks (binary → multiclass → intensity curve) |
 | `scenarios/` | Curated copies of scenario `.cc` files actually used (edited/parameterized) |
 
+The [paper reproduction instructions](paper-reproduction/README.md) show how to run the matched relay evaluation and regenerate its figure from the frozen v1.1 CSV files.
+
 ## Convention
 Scenario `.cc` files are edited under `~/ns-3-dev/scratch/`, then the *source* + *result files*
 are copied back here — never the whole ns-3 tree. Raw run artifacts (`*.pcap`, `network-anim*.xml`)

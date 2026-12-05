@@ -54,7 +54,6 @@ sys.path.insert(0, str(HERE))
 from detector_schema import FEATURES, build_X, check_against_release  # noqa: E402
 
 RELEASE = HERE / "day9-20072026-release" / "release"
-PROBES_SRC = HERE / "day3-4-08072026-09072026-dataset" / "out_probes" / "dataset.csv"
 VERSION = "v1.1"
 
 CLASS_ORDER = ["normal", "dos", "ddos", "greyhole", "blackhole"]
@@ -159,8 +158,8 @@ def binary_view(df, pred):
 
 def collect():
     meta = check_against_release(VERSION)
-    df = pd.read_csv(RELEASE / f"dataset_{VERSION}.csv")
-    probes = pd.read_csv(PROBES_SRC)
+    df = pd.read_csv(RELEASE / meta["dataset"]["file"])
+    probes = pd.read_csv(RELEASE / meta["probes"]["file"])
     tr = training_rows(df)
     X, y, g = build_X(tr), tr.label_class, group_ids(tr)
 

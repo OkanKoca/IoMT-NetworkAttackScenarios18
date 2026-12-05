@@ -271,11 +271,10 @@ olduğu için tespit değişmiyor.
 **Bu körlük ölçüm katmanının değil, PASİF ölçüm katmanının bir özelliğidir.** Yukarıdaki tablo
 bu kanonik (v1.1) modele aittir ve olduğu gibi geçerlidir. Ölçüm uç cihaz işbirliğiyle
 enstrümante edildiğinde — kurban uygulaması her pakete bir gönderim damgası basıp aracı bu
-damgayı koruduğunda — tutma süresi gerçek bir eksene dönüşüyor ve `mitm` altıncı bir eğitim
-sınıfı olarak F1 = **0.929** ile ayrışıyor, zararsız-relay'i `mitm` sanma hatası **0.47 → 0.03**
-çöküyor. Bu, ayrı ve açıkça sınırlı bir artefakt olarak dondurulmuştur: enstrümante varyant
-**v1.2** (aşağıda §8). Genel macro-F1'i değiştirmediği (0.775 tag / 0.781 tag-free) ve pasif
-olmayan bir varsayıma dayandığı için v1.1'in yerine geçmez, onun yanında durur.
+damgayı koruduğunda — tutma süresi uçtan uca ölçüme yansır. Ayrı enstrümante varyantın
+(**v1.2**, aşağıda §8) 335 koşuluk değerlendirmesinde `mitm` F1 skoru **0.909 → 0.929**,
+altı sınıfın macro-F1 skoru **0.781 → 0.775** oldu. Zaman damgasına dayalı ölçüm nedeniyle
+v1.2, pasif v1.1'in yanında ayrı bir artefakt olarak tutulur.
 
 ### 5.5 Rakamlar bu topolojiye özgü
 
@@ -416,22 +415,19 @@ basar; aracı, paketi iletirken bu başlığı **korur** (eski hali başlığı 
 gecikmeyi verir — aracının tuttuğu süre dahil. Bundan üç öznitelik türetilir
 (`e2e_delay_{median,mean,p95}_ms`), pasif 12 özniteliğin **üzerine** eklenir.
 
-**Ne kazandırıyor, ne kazandırmıyor** (dürüst config-grupli değerlendirme, notebook
-`11-enstrumante-varyant-v1.2.ipynb`; yayımlanan v1.2 modeliyle tutarlılığı notebook içinde
-assert'lenir):
+**Altı sınıflı değerlendirme.** Ek MITM koşuları dahil 335 koşunun iki özellik kümesiyle
+değerlendirilmesinde, yapılandırmaya göre gruplandırılmış çapraz doğrulamanın birleştirilmiş
+kat dışı tahminleri kullanıldı. Kaynak `11-enstrumante-varyant-v1.2.ipynb`.
 
 | | tag'siz (pasif) | tag'li (enstrümante) |
 |---|---|---|
 | macro-F1 | 0.781 | 0.775 |
-| `mitm` F1 | 0.810 | **0.929** |
-| zararsız relay'e `mitm` denme | 0.47 | **0.03** |
-| zararsız relay'e herhangi bir atak denme | 1.00 | 0.97 |
+| `mitm` F1 | 0.909 | **0.929** |
 
-Damga **genel detektörü yükseltmiyor** (macro-F1 aynı) — yaptığı, zamanlama karışıklığını
-çözmek: `mitm`'i tiplenebilir kılıyor ve zararsız-relay'i `mitm` sanma hatasını eziyor. Ama
-yanlış-alarmı silmiyor, yalnız `mitm` sınıfından `greyhole` sınıfına **taşıyor** (1.00 → 0.97):
-yol üstü zararsız bir aracının istemsiz paket kaybı, hafif bir grey-hole'den mekanik olarak
-ayrılamaz. Bu, ölçülmüş ve açıkça kaydedilmiş bir sınırdır.
+Zaman damgası özellikleriyle `mitm` sınıfının F1 skoru yükseldi, altı sınıfın macro-F1
+skoru ise 0.781'den 0.775'e düştü. Daha önceki [B deneyinde](../../experiment-packet-tag/README.md),
+zararsız aktarıcının `mitm` olarak etiketlenme oranı 0.47'den 0.03'e düştü ve herhangi bir saldırı
+olarak etiketlenme oranı 1.00'dan 0.97'ye düştü.
 
 **Tespit–şiddet eğrisi.** Tespit her `d`'de doygun (aracının salt varlığı, §5.1); doğru
 *tipleme* olarak `mitm` denme oranı d≤20 ms'de 0.10–0.20, **d≥30 ms'de 1.00**. Yani bir
